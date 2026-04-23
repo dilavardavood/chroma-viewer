@@ -1,0 +1,154 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-sans: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+}
+
+:root {
+  --radius: 0.375rem;
+  /* Dark theme with restrained green accents */
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.95 0.01 142);
+  --surface: oklch(0.16 0 0);
+  --surface-2: oklch(0.18 0 0);
+  --card: oklch(0.16 0 0);
+  --card-foreground: oklch(0.95 0.01 142);
+  --popover: oklch(0.16 0 0);
+  --popover-foreground: oklch(0.95 0.01 142);
+  --primary: oklch(0.88 0.27 142);
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.75 0.22 142);
+  --secondary-foreground: oklch(0.13 0 0);
+  --muted: oklch(0.20 0 0);
+  --muted-foreground: oklch(0.60 0.02 142);
+  --accent: oklch(0.25 0.04 142);
+  --accent-foreground: oklch(0.95 0.01 142);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.78 0.18 75);
+  --success: oklch(0.88 0.27 142);
+  --border: oklch(0.25 0.01 142);
+  --input: oklch(0.20 0.01 142);
+  --ring: oklch(0.88 0.27 142);
+}
+
+.dark {
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.95 0.01 142);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Scanline + grid texture overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(255, 255, 255, 0.01) 3px,
+      rgba(0, 0, 0, 0) 4px
+    );
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--primary) 65%, transparent);
+  }
+
+  /* Inputs */
+  input, textarea, select {
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--primary), 0 0 12px color-mix(in oklab, var(--primary) 40%, transparent);
+    border-color: var(--primary);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .glow {
+    text-shadow: 0 0 8px color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  .glow-box {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent),
+                0 0 24px color-mix(in oklab, var(--primary) 20%, transparent);
+  }
+  .pulse-dot {
+    animation: pulse-glow 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 60%, transparent); }
+    50%      { box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 0%, transparent); }
+  }
+}
